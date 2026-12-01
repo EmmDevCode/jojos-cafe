@@ -114,14 +114,27 @@ export const accionistas = [
   { nombre: 'Ignacio Jesús Castro Vera', pct: 0.1428 },
   { nombre: 'Emmanuel Alejandro Díaz Ojeda', pct: 0.1432 },
 ];
+// Crédito: BBVA México, Préstamo Personal Inmediato (datos oficiales en bbva.mx, consultados el 1/dic/2026):
+//   tasa fija 25.75% a 39.95% anual sin IVA (según perfil) · CAT promedio 36.1% sin IVA
+//   (calculado al 10/jul/2026, vigente al 10/ene/2027) · plazo 6 a 72 meses · $3,000 a $1,500,000
+//   comisión por contratación 2.75% + IVA · pagos fijos.
+// ¿Por qué personal y no PyME? El Crédito Simple PyME de BBVA pide 4 años de antigüedad (2 si ya eres
+// cliente) y el Crédito PyME de Banorte pide 2 a 4 años y presta desde $200,000: una empresa nueva no califica.
+// Por eso lo contrata el administrador único como persona física y lo presta a la sociedad.
 export const financiamiento = {
+  banco: 'BBVA México',
+  producto: 'Préstamo Personal Inmediato',
   fuentes: [
-    { fuente: 'Capital social (socios)', monto: capitalSocial, detalle: 'Aportación de los 7 accionistas según el acta constitutiva' },
-    { fuente: 'Crédito PyME bancario', esCredito: true, detalle: 'Tasa 18% anual fija · 24 meses' },
-    { fuente: 'Programa de apoyo a emprendedores', monto: 25000, detalle: 'Apoyo de incubadora / fondo para emprendedores (no reembolsable)' },
+    { fuente: 'Capital social (accionistas)', monto: capitalSocial, detalle: 'Aportación de los 7 accionistas según el acta constitutiva' },
+    { fuente: 'Préstamo bancario BBVA', esCredito: true, detalle: 'Préstamo Personal Inmediato · tasa fija 32% + IVA · 24 meses' },
   ],
-  tasaAnual: 0.18,
+  tasaAnual: 0.32, // supuesto dentro del rango oficial 25.75%–39.95% sin IVA
+  ivaIntereses: 0.16, // los intereses de un préstamo personal causan IVA
+  comisionContratacion: 0.0275, // + IVA, una sola vez
   plazoMeses: 24,
+  rangoTasa: '25.75% a 39.95% anual fija sin IVA',
+  cat: '36.1% CAT promedio sin IVA (calculado al 10/jul/2026, vigente al 10/ene/2027)',
+  fuenteUrl: 'https://www.bbva.mx/personas/productos/creditos/prestamos-personales/prestamo-personal-inmediato.html',
 };
 
 // ---------- Marketing: presupuesto mensual ----------
@@ -141,13 +154,12 @@ export const embudo = [
 ];
 
 // ---------- Balance al cierre del año 1 (para liquidez) ----------
+// La caja NO se inventa: sale del flujo de efectivo del año 1 (ver calcular()).
 export const balance = {
-  caja: 105000,
+  inventario: 14500, // café, vasos e insumos (igual al inventario inicial)
   cuentasPorCobrar: 4500, // ventas con tarjeta pendientes de depósito
-  inventario: 14500,
-  proveedores: 18000,
-  impuestosPorPagar: 12500,
-  // + la porción del crédito que vence en los próximos 12 meses (se calcula sola)
+  proveedores: 18000, // compras de diciembre pendientes de pago
+  // + ISR de diciembre por pagar y porción del crédito que vence en 12 meses (se calculan solos)
 };
 
 // =====================================================================
@@ -173,7 +185,9 @@ export function calcular() {
     const monto = f.esCredito ? montoCredito : f.monto;
     return { ...f, monto, pct: monto / inversionTotal };
   });
-  const r = financiamiento.tasaAnual / 12;
+  const iva = financiamiento.ivaIntereses || 0;
+  const r = (financiamiento.tasaAnual * (1 + iva)) / 12; // interés + IVA
+  const comision = montoCredito * (financiamiento.comisionContratacion || 0) * (1 + iva);
   const n = financiamiento.plazoMeses;
   const pago = montoCredito ? (montoCredito * r) / (1 - Math.pow(1 + r, -n)) : 0;
   const amort = [];
@@ -184,7 +198,9 @@ export function calcular() {
     saldo = Math.max(0, saldo - capital);
     amort.push({ mes: m, interes, capital, saldo });
   }
-  const interesAno1 = sum(amort.slice(0, 12), (a) => a.interes);
+  const interesesAno1 = sum(amort.slice(0, 12), (a) => a.interes);
+  const interesAno1 = interesesAno1 + comision; // gastos financieros del año 1
+  const capitalAno1 = sum(amort.slice(0, 12), (a) => a.capital);
   const capitalAno2 = sum(amort.slice(12, 24), (a) => a.capital);
   const interesTotal = sum(amort, (a) => a.interes);
 
@@ -215,20 +231,37 @@ export function calcular() {
   const roi = utilidadNeta / inversionTotal;
   const flujoAnual = utilidadNeta + depAnual;
   const recuperacionAnos = inversionTotal / flujoAnual;
+  const recuperadoAno1 = flujoAnual / inversionTotal; // % de la inversión recuperada en el año 1
   const fijoTotalMensual = fijoMensual + depAnual / 12 + interesAno1 / 12;
   const equilibrioVasosMes = fijoTotalMensual / margenUnit;
   const equilibrioVasosDia = equilibrioVasosMes / diasPorMes;
   const equilibrioPesosMes = equilibrioVasosMes * precioProm;
 
+  // Flujo de efectivo del año 1 (de aquí sale la caja del balance)
+  const capTrabajoInicial = (inversion.find((i) => /capital de trabajo/i.test(i.concepto)) || { monto: 0 }).monto;
+  const efectivoInicial = capTrabajoInicial - balance.inventario;
+  const isrPorPagar = isr / 12; // ISR de diciembre, se paga en enero
+  const flujo = [
+    { concepto: 'Efectivo inicial (capital de trabajo − inventario)', monto: efectivoInicial },
+    { concepto: '(+) Utilidad neta del año', monto: utilidadNeta },
+    { concepto: '(+) Depreciación (no es salida de efectivo)', monto: depAnual },
+    { concepto: '(−) Abonos a capital del préstamo', monto: -capitalAno1 },
+    { concepto: '(−) Ventas con tarjeta por cobrar', monto: -balance.cuentasPorCobrar },
+    { concepto: '(+) Compras pendientes de pagar a proveedores', monto: balance.proveedores },
+    { concepto: '(+) ISR de diciembre por pagar', monto: isrPorPagar },
+  ];
+  const caja = sum(flujo, (f) => f.monto);
+
   // Liquidez
-  const activoCirculante = balance.caja + balance.cuentasPorCobrar + balance.inventario;
-  const pasivoCirculante = balance.proveedores + balance.impuestosPorPagar + capitalAno2;
+  const activoCirculante = caja + balance.cuentasPorCobrar + balance.inventario;
+  const pasivoCirculante = balance.proveedores + isrPorPagar + capitalAno2;
   const razonCirculante = activoCirculante / pasivoCirculante;
   const pruebaAcida = (activoCirculante - balance.inventario) / pasivoCirculante;
   const capitalTrabajo = activoCirculante - pasivoCirculante;
-  const razonEfectivo = balance.caja / pasivoCirculante;
+  const razonEfectivo = caja / pasivoCirculante;
 
   return {
+    caja, flujo, isrPorPagar, capitalAno1, comision, interesesAno1, recuperadoAno1,
     precioProm, costoProm, margenUnit,
     inversionTotal, depAnual, fijoMensual, fuentes, capitalSocial, apalancamiento: montoCredito / capitalSocial,
     montoCredito, pago, amort, interesAno1, capitalAno2, interesTotal,

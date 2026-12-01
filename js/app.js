@@ -464,7 +464,8 @@ function whenVisible(el, fn) {
   const F = C.fuentes;
   $('#stack-fin').innerHTML = F.map((f, i) => `<div style="flex:${f.pct};background:${SERIES[i]};transition-delay:${i * 150}ms" title="${f.fuente}">${pct(f.pct, 0)}</div>`).join('');
   $('#fuentes').innerHTML = F.map((f, i) => `<div class="fuente"><h4><i style="background:${SERIES[i]}"></i>${f.fuente}</h4><strong>${mxn(f.monto)}</strong><p>${f.detalle}</p></div>`).join('');
-  $('#fin-note').innerHTML = `El <b>capital social</b> registrado en el acta constitutiva es de <b>${mxn(C.capitalSocial)}</b>. El crédito cubre el resto de la inversión (${mxn(C.montoCredito)}), es decir, <b>${num(C.apalancamiento, 1)} veces</b> el capital de los socios.`;
+  const FI = D.financiamiento;
+  $('#fin-note').innerHTML = `El <b>capital social</b> del acta constitutiva es de <b>${mxn(C.capitalSocial)}</b>; el resto de la inversión (<b>${mxn(C.montoCredito)}</b>) se cubre con un <b>${FI.producto} de ${FI.banco}</b>. ¿Por qué no un crédito PyME? El Crédito Simple PyME de BBVA pide 4 años de antigüedad (2 si ya eres cliente) y el Crédito PyME de Banorte pide de 2 a 4 años y presta desde $200,000: una empresa nueva no califica. Por eso el préstamo lo contrata el administrador único como persona física y lo presta a la sociedad, que cubre los pagos.`;
   const totPct = D.accionistas.reduce((a, b) => a + b.pct, 0);
   $('#admin-unico').textContent = `Administrador único: ${D.administradorUnico}`;
   $('#tabla-accionistas').innerHTML = `<thead><tr><th>Accionista</th><th class="num">% de acciones</th><th class="num">Aportación</th></tr></thead>
@@ -472,9 +473,10 @@ function whenVisible(el, fn) {
     <tfoot><tr><td>Capital social</td><td class="num">${num(totPct * 100, 2)}%</td><td class="num">${mxn(C.capitalSocial * totPct)}</td></tr></tfoot>`;
   $('#kpis-credito').innerHTML = `
     <div class="kpi"><span>Monto del crédito</span><strong>${mxn(C.montoCredito)}</strong></div>
-    <div class="kpi"><span>Tasa / plazo</span><strong>${pct(D.financiamiento.tasaAnual, 0)} · ${D.financiamiento.plazoMeses} m</strong></div>
+    <div class="kpi"><span>Tasa fija anual</span><strong>${pct(FI.tasaAnual, 0)} + IVA</strong><small>Plazo: ${FI.plazoMeses} meses</small></div>
     <div class="kpi hl"><span>Pago mensual fijo</span><strong>${mxn(C.pago)}</strong></div>
-    <div class="kpi"><span>Intereses totales</span><strong>${mxn(C.interesTotal)}</strong></div>`;
+    <div class="kpi"><span>Intereses con IVA (24 meses)</span><strong>${mxn(C.interesTotal)}</strong><small>+ comisión de contratación ${mxn(C.comision)}</small></div>`;
+  $('#credito-fuente').innerHTML = `Condiciones oficiales del ${FI.producto} (${FI.banco}): tasa ${FI.rangoTasa} según el perfil, ${FI.cat}, plazo de 6 a 72 meses, comisión por contratación de 2.75% + IVA. Usamos 32%, un punto intermedio del rango. Fuente: <a href="${FI.fuenteUrl}" target="_blank" rel="noopener">bbva.mx</a>.`;
   const xs = [0, ...C.amort.map((a) => a.mes)];
   const saldos = [C.montoCredito, ...C.amort.map((a) => a.saldo)];
   const renderCredito = () => lineChart($('#chart-credito'), {
@@ -482,7 +484,7 @@ function whenVisible(el, fn) {
     series: [{ name: 'Saldo', color: 'var(--s1)', values: saldos }],
     xFmt: (v) => `Mes ${Math.round(v)}`,
     xFmtShort: (v) => `M${Math.round(v)}`,
-    tipFn: (i) => i === 0 ? `<b>Inicio</b>${row('Saldo', mxn(saldos[0]), 'var(--s1)')}` : `<b>Mes ${i}</b>${row('Saldo', mxn(saldos[i]), 'var(--s1)')}${row('Pago a capital', mxn(C.amort[i - 1].capital))}${row('Intereses', mxn(C.amort[i - 1].interes))}`,
+    tipFn: (i) => i === 0 ? `<b>Inicio</b>${row('Saldo', mxn(saldos[0]), 'var(--s1)')}` : `<b>Mes ${i}</b>${row('Saldo', mxn(saldos[i]), 'var(--s1)')}${row('Pago a capital', mxn(C.amort[i - 1].capital))}${row('Intereses + IVA', mxn(C.amort[i - 1].interes))}`,
   });
   renderCredito();
   resizers.push(renderCredito);
@@ -539,13 +541,15 @@ function whenVisible(el, fn) {
   $$('#gauges .gauge').forEach((el) => whenVisible(el, () => { const a = $('.gauge-arc', el); a.style.strokeDashoffset = a.dataset.off; }));
   const B = D.balance;
   $('#tabla-ac').innerHTML = `<tbody>
-    <tr><td>Caja y bancos</td><td class="num">${mxn(B.caja)}</td></tr>
+    <tr><td>Caja y bancos<span class="sub">Resultado del flujo de efectivo del año 1</span></td><td class="num">${mxn(C.caja)}</td></tr>
     <tr><td>Cuentas por cobrar<span class="sub">Ventas con tarjeta pendientes de depósito</span></td><td class="num">${mxn(B.cuentasPorCobrar)}</td></tr>
     <tr><td>Inventario<span class="sub">Café en grano, vasos e insumos</span></td><td class="num">${mxn(B.inventario)}</td></tr>
     <tr class="total"><td>Total activo circulante</td><td class="num">${mxn(C.activoCirculante)}</td></tr></tbody>`;
+  $('#tabla-flujo').innerHTML = `<tbody>${C.flujo.map((f) => `<tr><td>${f.concepto}</td><td class="num">${mxn(f.monto)}</td></tr>`).join('')}
+    <tr class="total"><td>= Caja y bancos al cierre del año 1</td><td class="num">${mxn(C.caja)}</td></tr></tbody>`;
   $('#tabla-pc').innerHTML = `<tbody>
     <tr><td>Proveedores</td><td class="num">${mxn(B.proveedores)}</td></tr>
-    <tr><td>Impuestos por pagar</td><td class="num">${mxn(B.impuestosPorPagar)}</td></tr>
+    <tr><td>ISR por pagar<span class="sub">Pago provisional de diciembre (se paga en enero)</span></td><td class="num">${mxn(C.isrPorPagar)}</td></tr>
     <tr><td>Porción circulante del crédito<span class="sub">Capital que se paga en los próximos 12 meses</span></td><td class="num">${mxn(C.capitalAno2)}</td></tr>
     <tr class="total"><td>Total pasivo circulante</td><td class="num">${mxn(C.pasivoCirculante)}</td></tr>
     <tr class="total"><td>Capital de trabajo neto</td><td class="num">${mxn(C.capitalTrabajo)}</td></tr></tbody>`;
@@ -560,7 +564,7 @@ function whenVisible(el, fn) {
     <div class="kpi"><span>Margen bruto</span><strong>${pct(C.margenBruto)}</strong><small>Ventas − costo de ventas</small></div>
     <div class="kpi"><span>Margen neto</span><strong>${pct(C.margenNeto)}</strong><small>Utilidad neta ÷ ventas</small></div>
     <div class="kpi"><span>ROI año 1</span><strong>${pct(C.roi, 0)}</strong><small>Utilidad neta ÷ inversión</small></div>
-    <div class="kpi"><span>Recuperación</span><strong>${num(C.recuperacionAnos, 1)} años</strong><small>≈ ${num(C.recuperacionAnos * 12, 0)} meses</small></div>`;
+    <div class="kpi"><span>Inversión recuperada en el año 1</span><strong>${pct(C.recuperadoAno1, 0)}</strong><small>(Utilidad neta + depreciación) ÷ inversión</small></div>`;
 
   // Cascada (estado de resultados)
   const steps = [
@@ -569,12 +573,12 @@ function whenVisible(el, fn) {
     { l: 'Ut. bruta', v: C.utilidadBruta, t: 'total' },
     { l: 'Gastos op.', v: -C.gastosOperacion },
     { l: 'Depreciación', v: -C.depAnual },
-    { l: 'Intereses', v: -C.interesAno1 },
+    { l: 'Gastos fin.', v: -C.interesAno1 },
     { l: `ISR ${pct(D.tasaISR, 0)}`, v: -C.isr },
     { l: 'Ut. neta', v: C.utilidadNeta, t: 'total' },
   ];
   const cont = $('#chart-waterfall');
-  const shortL = ['Ventas', 'Costo', 'Bruta', 'Gastos', 'Dep.', 'Int.', 'ISR', 'Neta'];
+  const shortL = ['Ventas', 'Costo', 'Bruta', 'Gastos', 'Dep.', 'Fin.', 'ISR', 'Neta'];
   function renderWaterfall() {
   cont.innerHTML = '';
   const W = chartW(cont), nar = narrow(W), H = nar ? 280 : 330, m = { l: nar ? 46 : 62, r: 6, t: 26, b: 30 };
@@ -611,7 +615,7 @@ function whenVisible(el, fn) {
   $('#tabla-er').innerHTML = `<tbody>${[
     ['Ventas netas', C.ingresosAno], ['(−) Costo de ventas', -C.costoVentas], ['= Utilidad bruta', C.utilidadBruta, 1],
     ['(−) Gastos de operación', -C.gastosOperacion], ['(−) Depreciación', -C.depAnual], ['= Utilidad de operación', C.utilidadOperacion, 1],
-    ['(−) Intereses', -C.interesAno1], ['= Utilidad antes de impuestos', C.uai, 1], [`(−) ISR ${pct(D.tasaISR, 0)}`, -C.isr], ['= Utilidad neta', C.utilidadNeta, 1],
+    ['(−) Gastos financieros (intereses + IVA + comisión)', -C.interesAno1], ['= Utilidad antes de impuestos', C.uai, 1], [`(−) ISR ${pct(D.tasaISR, 0)}`, -C.isr], ['= Utilidad neta', C.utilidadNeta, 1],
   ].map(([l, v, t]) => `<tr class="${t ? 'total' : 'neg'}"><td>${l}</td><td class="num">${mxn(v)}</td><td class="num">${pct(v / C.ingresosAno)}</td></tr>`).join('')}</tbody>`;
 
   // Simulador
