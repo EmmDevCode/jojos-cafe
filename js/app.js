@@ -227,23 +227,24 @@ addEventListener('keydown', (e) => {
 // =====================================================================
 //  04 · Precios
 // =====================================================================
-const cupIcon = (s) => `<svg class="cup-ico" width="${22 * s}" height="${26 * s}" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5h15l-2 19H4z"/><path d="M1 2h17v3H1z"/></svg>`;
-$('#sizes').innerHTML = D.tamanos.map((t) => `
-  <button class="size" role="radio" aria-checked="${t.popular ? 'true' : 'false'}" data-id="${t.id}" data-reveal>
-    ${t.popular ? '<span class="badge">Más vendido</span>' : ''}
-    ${cupIcon(0.8 + (t.escala - 0.84) * 1.4)}
-    <b>${t.nombre}</b><small>${t.oz} oz · ${t.ml} ml · ${t.shots} shots</small>
-    <span class="price">$${t.precio}</span>
-  </button>`).join('');
-$$('#sizes .size').forEach((b) => b.addEventListener('click', () => {
-  $$('#sizes .size').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-  const t = D.tamanos.find((x) => x.id === b.dataset.id);
-  scene3d?.setSize(t.escala);
-}));
+(() => {
+  const P = D.producto;
+  $('#price-card').innerHTML = `
+    <div class="pc-main">
+      <span class="pc-label">${P.nombre}</span>
+      <span class="pc-price"><small>$</small>${P.precio}</span>
+      <span class="pc-cur">MXN</span>
+    </div>
+    <ul class="pc-specs">
+      <li><b>${P.oz} oz</b><span>${P.ml} ml</span></li>
+      <li><b>${P.shots} shots</b><span>de espresso</span></li>
+      <li><b>Caliente</b><span>o frío (+$5)</span></li>
+    </ul>`;
+})();
 $('#extras').innerHTML = D.extras.map((e) => `<li><span>${e.nombre}</span><b>+$${e.precio}</b></li>`).join('').replace('+$59', '$59');
 
 (() => {
-  const med = D.tamanos.find((t) => t.popular) || D.tamanos[0];
+  const med = D.producto;
   const costo = D.costoUnitario.reduce((a, b) => a + b.monto, 0);
   const margen = med.precio - costo;
   const max = Math.max(...D.costoUnitario.map((c) => c.monto), margen);
@@ -437,7 +438,7 @@ function whenVisible(el, fn) {
 // =====================================================================
 (() => {
   const best = C.ventas[C.ventas.length - 1];
-  $('#ventas-lead').textContent = `Arrancamos con ~${num(C.ventas[0].porDia)} vasos diarios y cerramos el año con ~${num(best.porDia)}. Precio promedio ponderado: ${mxn(C.precioProm, 2)} por vaso.`;
+  $('#ventas-lead').textContent = `Arrancamos con ~${num(C.ventas[0].porDia)} vasos diarios y cerramos el año con ~${num(best.porDia)}. Precio por vaso: ${mxn(C.precioProm)}.`;
   $('#kpis-ventas').innerHTML = `
     <div class="kpi"><span>Vasos vendidos en el año</span><strong>${num(C.vasosAno)}</strong><small>${num(C.vasosAno / 360)} vasos/día en promedio</small></div>
     <div class="kpi hl"><span>Ingresos anuales</span><strong>${mxn(C.ingresosAno)}</strong><small>${compact(C.ingresosAno / 12)} al mes en promedio</small></div>
@@ -460,9 +461,10 @@ function whenVisible(el, fn) {
 //  07 · Financiamiento
 // =====================================================================
 (() => {
-  const F = D.financiamiento.fuentes;
+  const F = C.fuentes;
   $('#stack-fin').innerHTML = F.map((f, i) => `<div style="flex:${f.pct};background:${SERIES[i]};transition-delay:${i * 150}ms" title="${f.fuente}">${pct(f.pct, 0)}</div>`).join('');
-  $('#fuentes').innerHTML = F.map((f, i) => `<div class="fuente"><h4><i style="background:${SERIES[i]}"></i>${f.fuente}</h4><strong>${mxn(C.inversionTotal * f.pct)}</strong><p>${f.detalle}</p></div>`).join('');
+  $('#fuentes').innerHTML = F.map((f, i) => `<div class="fuente"><h4><i style="background:${SERIES[i]}"></i>${f.fuente}</h4><strong>${mxn(f.monto)}</strong><p>${f.detalle}</p></div>`).join('');
+  $('#fin-note').innerHTML = `El <b>capital social</b> registrado en el acta constitutiva es de <b>${mxn(C.capitalSocial)}</b>. El crédito cubre el resto de la inversión (${mxn(C.montoCredito)}), es decir, <b>${num(C.apalancamiento, 1)} veces</b> el capital de los socios.`;
   $('#kpis-credito').innerHTML = `
     <div class="kpi"><span>Monto del crédito</span><strong>${mxn(C.montoCredito)}</strong></div>
     <div class="kpi"><span>Tasa / plazo</span><strong>${pct(D.financiamiento.tasaAnual, 0)} · ${D.financiamiento.plazoMeses} m</strong></div>

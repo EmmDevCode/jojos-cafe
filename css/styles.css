@@ -676,3 +676,18 @@ kbd { font-family: var(--sans); font-size: 0.75rem; padding: 2px 7px; border-rad
   .menu-cat li { font-size: 0.96rem; }
   .menu-banner { font-size: 1.02rem; padding: 16px; }
 }
+
+/* tarjeta de precio único */
+.price-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 26px 30px; border-color: rgba(217, 151, 79, 0.45); background: linear-gradient(150deg, rgba(217, 151, 79, 0.2), var(--card) 65%); }
+.pc-main { display: grid; }
+.pc-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-2); }
+.pc-price { font-family: var(--serif); font-size: clamp(4rem, 8vw, 5.6rem); line-height: 1; color: var(--gold); }
+.pc-price small { font-size: 0.5em; vertical-align: 0.7em; margin-right: 2px; }
+.pc-cur { font-size: 0.78rem; font-weight: 700; color: var(--text-3); letter-spacing: 0.12em; }
+.pc-specs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pc-specs li { display: flex; align-items: baseline; gap: 10px; padding-left: 14px; border-left: 2px solid var(--caramel); }
+.pc-specs b { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
+.pc-specs span { color: var(--text-2); font-size: 0.9rem; }
+
+.fin-note { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 0.95rem; }
+.fin-note b { color: var(--cream); }

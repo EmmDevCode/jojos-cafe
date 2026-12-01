@@ -10,30 +10,24 @@ export const marca = {
   slogan: 'Simple. Intenso. Tuyo.',
 };
 
-// ---------- Lista de precios ----------
-// mezcla = % de las ventas que representa cada tamaño (debe sumar 1)
-// costo  = costo unitario de producción de ese tamaño
-export const tamanos = [
-  { id: 'chico',   nombre: 'Chico',   oz: 12, ml: 355, precio: 35, costo: 17.2, mezcla: 0.30, escala: 0.84, shots: 2 },
-  { id: 'mediano', nombre: 'Mediano', oz: 16, ml: 473, precio: 42, costo: 20.0, mezcla: 0.50, escala: 1.0,  shots: 2, popular: true },
-  { id: 'grande',  nombre: 'Grande',  oz: 20, ml: 591, precio: 49, costo: 23.4, mezcla: 0.20, escala: 1.15, shots: 3 },
-];
+// ---------- Producto y precio (un solo tamaño, igual que el menú) ----------
+export const producto = { nombre: 'Café americano', oz: 12, ml: 355, shots: 2, precio: 35 };
 
 export const extras = [
   { nombre: 'Shot extra de espresso', precio: 10 },
   { nombre: 'Leche de avena o almendra', precio: 12 },
   { nombre: 'Jarabe: vainilla, caramelo o avellana', precio: 8 },
   { nombre: 'Versión fría (cold americano)', precio: 5 },
-  { nombre: 'Combo: americano mediano + pan dulce', precio: 59 },
+  { nombre: 'Combo: americano + galleta casera', precio: 59 },
 ];
 
-// Desglose del costo de un americano MEDIANO (16 oz)
+// Desglose del costo de un americano (12 oz). La suma es el costo variable por vaso.
 export const costoUnitario = [
-  { concepto: 'Café de especialidad (20 g)', monto: 8.4 },
-  { concepto: 'Vaso compostable, tapa y manga', monto: 5.0 },
-  { concepto: 'Mano de obra directa', monto: 4.2 },
-  { concepto: 'Agua filtrada y energía', monto: 1.4 },
-  { concepto: 'Azúcar, servilleta y agitador', monto: 1.0 },
+  { concepto: 'Café de especialidad (18 g)', monto: 7.56 },
+  { concepto: 'Vaso compostable, tapa y manga', monto: 4.5 },
+  { concepto: 'Mano de obra directa', monto: 3.6 },
+  { concepto: 'Agua filtrada y energía', monto: 1.04 },
+  { concepto: 'Azúcar, servilleta y agitador', monto: 0.5 },
 ];
 
 // ---------- Menú de la cafetería (tomado de JoJos_Cafe_Menu.pdf) ----------
@@ -82,8 +76,8 @@ export const menu = [
 // ---------- Presentación presupuestal (inversión inicial) ----------
 // depreciable: si el concepto es activo fijo (se deprecia)
 export const inversion = [
-  { concepto: 'Equipo de café', detalle: 'Máquina espresso de 2 grupos ($85,000), molino ($18,000) y equipo menor ($12,000)', monto: 115000, depreciable: true },
-  { concepto: 'Local y mobiliario', detalle: 'Acondicionamiento del local ($40,000) y mobiliario ($35,000)', monto: 75000, depreciable: true },
+  { concepto: 'Equipo de café', detalle: 'Máquina espresso semiprofesional de 1 grupo ($42,000), molino ($13,000) y equipo menor ($12,000)', monto: 67000, depreciable: true },
+  { concepto: 'Local y mobiliario', detalle: 'Acondicionamiento del local ($25,000) y mobiliario ($25,000)', monto: 50000, depreciable: true },
   { concepto: 'Capital de trabajo', detalle: 'Inventario inicial de café e insumos + 1 mes de gastos de arranque', monto: 30000 },
   { concepto: 'Marketing de lanzamiento', detalle: 'Identidad de marca, contenido para redes e inauguración', monto: 15000 },
   { concepto: 'Tecnología', detalle: 'Punto de venta, terminal bancaria y software', monto: 8000, depreciable: true },
@@ -97,8 +91,8 @@ export const diasPorMes = 30;
 
 // ---------- Gastos fijos mensuales ----------
 export const gastosFijos = [
-  { concepto: 'Sueldos (2 baristas + IMSS)', monto: 28000 },
-  { concepto: 'Renta del local', monto: 12000 },
+  { concepto: 'Sueldos (2 baristas + IMSS)', monto: 24000 },
+  { concepto: 'Renta del local', monto: 10000 },
   { concepto: 'Marketing mensual', monto: 4000 },
   { concepto: 'Luz, agua, gas e internet', monto: 3500 },
   { concepto: 'Mantenimiento y otros', monto: 2000 },
@@ -106,11 +100,14 @@ export const gastosFijos = [
 export const tasaISR = 0.30;
 
 // ---------- Financiamiento ----------
+// capitalSocial: lo que dice el acta constitutiva. El crédito cubre lo que falta
+// para completar la inversión (se calcula solo).
+export const capitalSocial = 50000;
 export const financiamiento = {
   fuentes: [
-    { fuente: 'Aportación de socios', pct: 0.40, detalle: 'Capital propio de los fundadores' },
-    { fuente: 'Crédito PyME bancario', pct: 0.45, detalle: 'Tasa 18% anual fija · 24 meses', esCredito: true },
-    { fuente: 'Programa de apoyo a emprendedores', pct: 0.15, detalle: 'Apoyo de incubadora / fondo para emprendedores (no reembolsable)' },
+    { fuente: 'Capital social (socios)', monto: capitalSocial, detalle: 'Aportación de los 6 socios según el acta constitutiva' },
+    { fuente: 'Crédito PyME bancario', esCredito: true, detalle: 'Tasa 18% anual fija · 24 meses' },
+    { fuente: 'Programa de apoyo a emprendedores', monto: 25000, detalle: 'Apoyo de incubadora / fondo para emprendedores (no reembolsable)' },
   ],
   tasaAnual: 0.18,
   plazoMeses: 24,
@@ -134,7 +131,7 @@ export const embudo = [
 
 // ---------- Balance al cierre del año 1 (para liquidez) ----------
 export const balance = {
-  caja: 128000,
+  caja: 105000,
   cuentasPorCobrar: 4500, // ventas con tarjeta pendientes de depósito
   inventario: 14500,
   proveedores: 18000,
@@ -148,8 +145,8 @@ export const balance = {
 const sum = (arr, f = (x) => x) => arr.reduce((a, b) => a + f(b), 0);
 
 export function calcular() {
-  const precioProm = sum(tamanos, (t) => t.precio * t.mezcla);
-  const costoProm = sum(tamanos, (t) => t.costo * t.mezcla);
+  const precioProm = producto.precio;
+  const costoProm = sum(costoUnitario, (c) => c.monto);
   const margenUnit = precioProm - costoProm;
 
   const inversionTotal = sum(inversion, (i) => i.monto);
@@ -159,8 +156,12 @@ export function calcular() {
   const fijoMensual = sum(gastosFijos, (g) => g.monto);
 
   // Crédito (amortización francesa: pago fijo)
-  const credito = financiamiento.fuentes.find((f) => f.esCredito);
-  const montoCredito = inversionTotal * (credito ? credito.pct : 0);
+  const otras = sum(financiamiento.fuentes.filter((f) => !f.esCredito), (f) => f.monto);
+  const montoCredito = Math.max(0, inversionTotal - otras);
+  const fuentes = financiamiento.fuentes.map((f) => {
+    const monto = f.esCredito ? montoCredito : f.monto;
+    return { ...f, monto, pct: monto / inversionTotal };
+  });
   const r = financiamiento.tasaAnual / 12;
   const n = financiamiento.plazoMeses;
   const pago = montoCredito ? (montoCredito * r) / (1 - Math.pow(1 + r, -n)) : 0;
@@ -218,7 +219,7 @@ export function calcular() {
 
   return {
     precioProm, costoProm, margenUnit,
-    inversionTotal, depAnual, fijoMensual,
+    inversionTotal, depAnual, fijoMensual, fuentes, capitalSocial, apalancamiento: montoCredito / capitalSocial,
     montoCredito, pago, amort, interesAno1, capitalAno2, interesTotal,
     ventas, vasosAno, ingresosAno, costoVentas,
     utilidadBruta, gastosOperacion, utilidadOperacion, uai, isr, utilidadNeta,
