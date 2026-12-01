@@ -1,5 +1,5 @@
 // =====================================================================
-//  Escena 3D: taza de americano JOJOS + vapor + granos flotando
+//  Escena 3D: vaso de americano JoJo's + vapor + granos flotando
 // =====================================================================
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -153,7 +153,7 @@ function buildSteam(noise) {
 
 
 // =====================================================================
-//  Vaso para llevar JOJOS: vaso + manga + café + tapa (piezas separables)
+//  Vaso para llevar JoJo's: vaso + manga + café + tapa (piezas separables)
 // =====================================================================
 const CUP_H = 1.7, CUP_RB = 0.48, CUP_RT = 0.7;
 const rOut = (y) => CUP_RB + (CUP_RT - CUP_RB) * (y / CUP_H);
@@ -189,7 +189,7 @@ function makeSleeveTexture(logoImg) {
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.font = '700 110px Fraunces, Georgia, serif';
-  x.fillText('JOJOS', W / 2, H * 0.43);
+  x.fillText("JoJo's", W / 2, H * 0.43);
   x.font = '800 30px Manrope, system-ui, sans-serif';
   x.letterSpacing = '10px';
   x.fillText('CAFÉ · AMERICANO', W / 2, H * 0.78);

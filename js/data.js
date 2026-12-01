@@ -1,12 +1,12 @@
 // =====================================================================
-//  JOJOS CAFÉ · Americano — TODOS los números del proyecto viven aquí.
+//  JoJo's Café · Americano — TODOS los números del proyecto viven aquí.
 //  Cambia cualquier valor y la página recalcula sola (totales, gráficas,
 //  razones financieras, punto de equilibrio, etc.). Montos en MXN.
 // =====================================================================
 
 export const marca = {
-  cafeteria: 'JOJOS CAFÉ',
-  producto: 'Americano JOJOS',
+  cafeteria: "JoJo's Café",
+  producto: "Americano JoJo's",
   slogan: 'Simple. Intenso. Tuyo.',
 };
 

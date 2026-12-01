@@ -1,5 +1,5 @@
 /* =====================================================================
-   JOJOS CAFÉ · Americano
+   JoJo's Café · Americano
    ===================================================================== */
 :root {
   color-scheme: dark;
@@ -108,7 +108,7 @@ main { overflow-x: hidden; overflow-x: clip; }
   width: 22px; height: 31px; background: var(--caramel);
   -webkit-mask: url(../assets/logo-cream.png) center / contain no-repeat; mask: url(../assets/logo-cream.png) center / contain no-repeat;
 }
-.brand-name { font-weight: 800; letter-spacing: 0.14em; font-size: 0.86rem; }
+.brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.22rem; letter-spacing: 0; }
 .brand-name em { font-style: normal; color: var(--caramel); }
 .nav-links { display: flex; gap: 4px; }
 .nav-links a { text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--text-2); padding: 8px 14px; border-radius: 999px; transition: 0.25s; }

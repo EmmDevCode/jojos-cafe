@@ -1,4 +1,4 @@
-# JOJOS CAFÉ · Americano
+# JoJo's Café · Americano
 
 Landing 3D del producto (Three.js) con: características, beneficios, por qué elegirlo, lista de precios, presentación presupuestal, presupuesto de ventas, financiamiento, marketing, análisis de liquidez y de rentabilidad.
 
