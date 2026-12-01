@@ -465,6 +465,11 @@ function whenVisible(el, fn) {
   $('#stack-fin').innerHTML = F.map((f, i) => `<div style="flex:${f.pct};background:${SERIES[i]};transition-delay:${i * 150}ms" title="${f.fuente}">${pct(f.pct, 0)}</div>`).join('');
   $('#fuentes').innerHTML = F.map((f, i) => `<div class="fuente"><h4><i style="background:${SERIES[i]}"></i>${f.fuente}</h4><strong>${mxn(f.monto)}</strong><p>${f.detalle}</p></div>`).join('');
   $('#fin-note').innerHTML = `El <b>capital social</b> registrado en el acta constitutiva es de <b>${mxn(C.capitalSocial)}</b>. El crédito cubre el resto de la inversión (${mxn(C.montoCredito)}), es decir, <b>${num(C.apalancamiento, 1)} veces</b> el capital de los socios.`;
+  const totPct = D.accionistas.reduce((a, b) => a + b.pct, 0);
+  $('#admin-unico').textContent = `Administrador único: ${D.administradorUnico}`;
+  $('#tabla-accionistas').innerHTML = `<thead><tr><th>Accionista</th><th class="num">% de acciones</th><th class="num">Aportación</th></tr></thead>
+    <tbody>${D.accionistas.map((a) => `<tr><td>${a.nombre}</td><td class="num">${num(a.pct * 100, 2)}%</td><td class="num">${mxn(C.capitalSocial * a.pct)}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td>Capital social</td><td class="num">${num(totPct * 100, 2)}%</td><td class="num">${mxn(C.capitalSocial * totPct)}</td></tr></tfoot>`;
   $('#kpis-credito').innerHTML = `
     <div class="kpi"><span>Monto del crédito</span><strong>${mxn(C.montoCredito)}</strong></div>
     <div class="kpi"><span>Tasa / plazo</span><strong>${pct(D.financiamiento.tasaAnual, 0)} · ${D.financiamiento.plazoMeses} m</strong></div>

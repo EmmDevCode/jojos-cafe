@@ -103,9 +103,20 @@ export const tasaISR = 0.30;
 // capitalSocial: lo que dice el acta constitutiva. El crédito cubre lo que falta
 // para completar la inversión (se calcula solo).
 export const capitalSocial = 50000;
+// Accionistas y porcentaje accionario (acta constitutiva, cláusula XI)
+export const administradorUnico = 'Mario Rafael Báez Roura';
+export const accionistas = [
+  { nombre: 'Mario Rafael Báez Roura', pct: 0.1428 },
+  { nombre: 'Gustavo Alberto Patiño Puc', pct: 0.1428 },
+  { nombre: 'José Gael Caballero Escamilla', pct: 0.1428 },
+  { nombre: 'José Ángel Chan Chan', pct: 0.1428 },
+  { nombre: 'José Cristóbal Chac Chay', pct: 0.1428 },
+  { nombre: 'Ignacio Jesús Castro Vera', pct: 0.1428 },
+  { nombre: 'Emmanuel Alejandro Díaz Ojeda', pct: 0.1432 },
+];
 export const financiamiento = {
   fuentes: [
-    { fuente: 'Capital social (socios)', monto: capitalSocial, detalle: 'Aportación de los 6 socios según el acta constitutiva' },
+    { fuente: 'Capital social (socios)', monto: capitalSocial, detalle: 'Aportación de los 7 accionistas según el acta constitutiva' },
     { fuente: 'Crédito PyME bancario', esCredito: true, detalle: 'Tasa 18% anual fija · 24 meses' },
     { fuente: 'Programa de apoyo a emprendedores', monto: 25000, detalle: 'Apoyo de incubadora / fondo para emprendedores (no reembolsable)' },
   ],
