@@ -655,35 +655,19 @@ function whenVisible(el, fn) {
 //  Menú
 // =====================================================================
 (() => {
-  const tabs = $('#menu-tabs'), grid = $('#menu-grid');
   const TAG = { firma: 'De la casa', nuevo: 'Nuevo', favorito: 'Favorito', vegano: 'Vegano' };
-  tabs.innerHTML = D.menu.map((c, i) => `<button role="tab" id="mt-${i}" aria-selected="${i === 0}" aria-controls="menu-grid" tabindex="${i === 0 ? 0 : -1}"><span aria-hidden="true">${c.icono}</span>${c.categoria}</button>`).join('');
-  const card = (it, i) => `
-    <article class="dish${it.tags?.includes('firma') ? ' dish-star' : ''}" style="--i:${i}">
-      <header><h4>${it.nombre}</h4>${(it.tags || []).map((t) => `<span class="tag tag-${t}">${TAG[t] || t}</span>`).join('')}</header>
-      <p>${it.desc}</p>
-      ${it.precios
-        ? `<dl class="dish-prices">${['Ch', 'Md', 'Gd'].map((s, j) => `<div><dt>${s}</dt><dd>$${it.precios[j]}</dd></div>`).join('')}</dl>`
-        : `<div class="dish-price">$${it.precio}</div>`}
-    </article>`;
-  function show(i) {
-    $$('[role=tab]', tabs).forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
-    grid.setAttribute('aria-labelledby', `mt-${i}`);
-    grid.classList.remove('swap');
-    void grid.offsetWidth;
-    grid.innerHTML = D.menu[i].items.map(card).join('');
-    grid.classList.add('swap');
-  }
-  $$('[role=tab]', tabs).forEach((b, i) => {
-    b.addEventListener('click', () => show(i));
-    b.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault(); e.stopPropagation();
-      const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + D.menu.length) % D.menu.length;
-      show(n); $(`#mt-${n}`).focus();
-    });
-  });
-  show(0);
+  const price = (it) => (it.precios ? it.precios.map((x) => `$${x}`).join(' / ') : `$${it.precio}`);
+  $('#menu-board').innerHTML = D.menu.map((c) => `
+    <article class="menu-cat glass" data-reveal>
+      <p class="kicker">${c.kicker || ''}</p>
+      <h3>${c.categoria}</h3>
+      <ul>${c.items.map((it) => `
+        <li class="${it.tags?.includes('firma') ? 'star' : ''}">
+          <span class="mi-name">${it.nombre}${(it.tags || []).map((t) => ` <em class="tag tag-${t}">${TAG[t] || t}</em>`).join('')}${it.desc ? `<small>${it.desc}</small>` : ''}</span>
+          <b>${price(it)}</b>
+        </li>`).join('')}
+      </ul>
+    </article>`).join('');
   if (D.menuPdf) { const a = $('#menu-pdf'); a.href = D.menuPdf; a.hidden = false; }
 })();
 

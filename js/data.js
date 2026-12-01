@@ -36,52 +36,45 @@ export const costoUnitario = [
   { concepto: 'Azúcar, servilleta y agitador', monto: 1.0 },
 ];
 
-// ---------- Menú completo de la cafetería ----------
-// precios: [chico, mediano, grande] para bebidas, o precio: n para un solo tamaño.
+// ---------- Menú de la cafetería (tomado de JoJos_Cafe_Menu.pdf) ----------
 // tags opcionales: 'firma', 'nuevo', 'favorito', 'vegano'
-// menuPdf: pon aquí la ruta de tu PDF (ej. 'assets/menu.pdf') y aparece el botón de descarga.
-export const menuPdf = '';
+export const menuPdf = 'assets/menu-jojos-cafe.pdf';
 export const menu = [
   {
-    categoria: 'Café caliente', icono: '☕',
+    categoria: 'Café caliente', kicker: 'Recién preparado',
     items: [
-      { nombre: 'Americano JOJOS', desc: 'Doble espresso de Chiapas + agua a 92 °C.', precios: [35, 42, 49], tags: ['firma'] },
-      { nombre: 'Espresso doble', desc: '18 g de grano, 28 segundos de extracción.', precio: 32 },
-      { nombre: 'Cappuccino', desc: 'Espresso, leche vaporizada y mucha espuma.', precios: [45, 52, 59], tags: ['favorito'] },
-      { nombre: 'Latte', desc: 'Espresso con leche cremosa y poca espuma.', precios: [45, 52, 59] },
-      { nombre: 'Flat white', desc: 'Doble ristretto con microespuma sedosa. 8 oz.', precio: 50 },
-      { nombre: 'Mocha', desc: 'Espresso, chocolate semiamargo y leche.', precios: [52, 59, 66] },
-      { nombre: 'Café de olla', desc: 'Con piloncillo y canela, receta de la casa.', precios: [38, 45, 52] },
+      { nombre: 'Café americano', precio: 35, tags: ['firma'] },
+      { nombre: 'Café latte', precio: 55 },
+      { nombre: 'Cappuccino', precio: 55 },
+      { nombre: 'Mocaccino', precio: 60 },
+      { nombre: 'Chocolate caliente', precio: 50 },
     ],
   },
   {
-    categoria: 'Café frío', icono: '🧊',
+    categoria: 'Bebidas frías', kicker: 'Para refrescarte',
     items: [
-      { nombre: 'Cold americano', desc: 'Nuestro americano sobre hielo.', precios: [40, 47, 54], tags: ['firma'] },
-      { nombre: 'Cold brew', desc: 'Extracción en frío por 18 horas. Suave y dulce.', precios: [48, 55, 62], tags: ['nuevo'] },
-      { nombre: 'Iced latte', desc: 'Espresso, leche fría y hielo.', precios: [50, 57, 64] },
-      { nombre: 'Frappé de caramelo', desc: 'Café, leche, hielo y caramelo salado.', precios: [58, 65, 72], tags: ['favorito'] },
-      { nombre: 'Affogato', desc: 'Helado de vainilla bañado en espresso.', precio: 55 },
+      { nombre: 'Frappé de café', precio: 70 },
+      { nombre: 'Frappé de chocolate', precio: 65 },
+      { nombre: 'Limonada', precio: 40 },
+      { nombre: 'Té helado', precio: 40 },
     ],
   },
   {
-    categoria: 'Otras bebidas', icono: '🍵',
+    categoria: 'Desayunos y salados', kicker: 'Para acompañar',
     items: [
-      { nombre: 'Chai latte', desc: 'Especias, té negro y leche.', precios: [48, 55, 62] },
-      { nombre: 'Matcha latte', desc: 'Matcha japonés con leche de avena.', precios: [52, 59, 66], tags: ['vegano'] },
-      { nombre: 'Chocolate caliente', desc: 'Chocolate de mesa oaxaqueño.', precios: [42, 49, 56] },
-      { nombre: 'Tisana frutal', desc: 'Frutos rojos, hibisco y manzana. Sin cafeína.', precios: [35, 40, 45], tags: ['vegano'] },
+      { nombre: 'Club sándwich', precio: 99 },
+      { nombre: 'Sándwich de jamón y queso', precio: 75 },
+      { nombre: 'Croissant relleno', precio: 89 },
+      { nombre: 'Panini especial', precio: 89 },
     ],
   },
   {
-    categoria: 'Panadería y snacks', icono: '🥐',
+    categoria: 'Postres', kicker: 'El toque dulce',
     items: [
-      { nombre: 'Concha artesanal', desc: 'Vainilla o chocolate, horneada cada mañana.', precio: 22, tags: ['favorito'] },
-      { nombre: 'Croissant de mantequilla', desc: 'Hojaldre francés, crujiente por fuera.', precio: 35 },
-      { nombre: 'Pan de elote', desc: 'Húmedo y dulce, receta casera.', precio: 38 },
-      { nombre: 'Galleta de avena', desc: 'Con chispas de chocolate amargo.', precio: 25, tags: ['vegano'] },
-      { nombre: 'Bagel con queso crema', desc: 'Natural o de ajonjolí.', precio: 48 },
-      { nombre: 'Sándwich de pavo', desc: 'Pan de masa madre, pavo, panela y pesto.', precio: 75 },
+      { nombre: 'Rebanada de pastel', precio: 85 },
+      { nombre: 'Cheesecake', precio: 95 },
+      { nombre: 'Brownie', precio: 45 },
+      { nombre: 'Galleta casera', precio: 30 },
     ],
   },
 ];
