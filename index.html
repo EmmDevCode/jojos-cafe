@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Americano JOJOS · JOJOS CAFÉ</title>
+  <meta name="description" content="Americano JOJOS: café 100% arábica de altura de Chiapas. Características, precios, presupuesto, marketing y análisis financiero." />
+  <meta name="theme-color" content="#120b07" />
+  <link rel="icon" type="image/png" href="assets/logo-cream.png" />
+  <meta property="og:title" content="Americano JOJOS · JOJOS CAFÉ" />
+  <meta property="og:description" content="Simple. Intenso. Tuyo. Conoce el americano de JOJOS CAFÉ." />
+  <link rel="stylesheet" href="vendor/fonts/fonts.css" />
+  <link rel="preload" href="vendor/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="modulepreload" href="vendor/three/three.module.js" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    { "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-logo"></div>
+    <div class="loader-text">Preparando tu americano<span>.</span><span>.</span><span>.</span></div>
+    <div class="loader-bar"><i></i></div>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="part-labels" id="part-labels" aria-hidden="true">
+    <div class="plabel" data-part="lid"><i></i><b>Tapa</b><span>Sello anti-derrames con orificio para beber</span></div>
+    <div class="plabel" data-part="coffee"><i></i><b>Americano</b><span>Doble espresso + agua filtrada a 92 °C</span></div>
+    <div class="plabel" data-part="cup"><i></i><b>Vaso y manga</b><span>Papel compostable y manga térmica de cartón</span></div>
+  </div>
+
+  <!-- Navegación -->
+  <header class="nav">
+    <a href="#inicio" class="brand" aria-label="JOJOS CAFÉ, inicio">
+      <span class="brand-logo"></span>
+      <span class="brand-name">JOJOS <em>CAFÉ</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#caracteristicas">Producto</a>
+      <a href="#precios">Precios</a>
+      <a href="#menu">Menú</a>
+      <a href="#presupuesto">Finanzas</a>
+      <a href="#marketing" class="hot">Marketing</a>
+    </nav>
+    <a href="#menu" class="btn btn-sm">Ver menú</a>
+  </header>
+
+  <!-- Riel de progreso -->
+  <aside class="rail" aria-label="Progreso">
+    <ol id="rail"></ol>
+  </aside>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="hero" data-pose="hero" data-label="Inicio">
+      <div class="hero-bg-word" aria-hidden="true">AMERICANO</div>
+      <div class="container hero-inner">
+        <p class="kicker" data-reveal>JOJOS CAFÉ presenta</p>
+        <h1 class="hero-title split" data-reveal>El americano que <em>sí</em> se siente.</h1>
+        <p class="hero-sub" data-reveal>Doble espresso de grano 100% arábica de altura de Chiapas y agua a 92 °C. Sin trucos, sin azúcar escondida: solo café de verdad.</p>
+        <div class="hero-cta" data-reveal>
+          <a href="#caracteristicas" class="btn">Descúbrelo</a>
+          <a href="#precios" class="btn btn-ghost">Desde <strong>$35</strong></a>
+        </div>
+        <dl class="hero-stats" data-reveal>
+          <div><dt>Origen</dt><dd>Chiapas, MX</dd></div>
+          <div><dt>Altitud</dt><dd>1,350 msnm</dd></div>
+          <div><dt>Tueste</dt><dd>Medio</dd></div>
+        </dl>
+        <div class="stage stage-hero" data-stage="hero"></div>
+      </div>
+      <a href="#caracteristicas" class="scroll-hint" aria-label="Desplázate hacia abajo"><span></span>Desliza</a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Americano JOJOS</span><i></i><span>100% Arábica</span><i></i><span>Chiapas</span><i></i><span>Tueste medio</span><i></i><span>Simple. Intenso. Tuyo.</span><i></i>
+        <span>Americano JOJOS</span><i></i><span>100% Arábica</span><i></i><span>Chiapas</span><i></i><span>Tueste medio</span><i></i><span>Simple. Intenso. Tuyo.</span><i></i>
+      </div>
+    </div>
+
+    <!-- ================= 01 CARACTERÍSTICAS ================= -->
+    <section id="caracteristicas" class="sec split-right" data-pose="explode" data-label="Características">
+      <div class="container">
+        <div class="col">
+          <header class="sec-head" data-reveal>
+            <span class="sec-num"></span>
+            <p class="kicker">Características</p>
+            <h2 class="split">Ficha técnica de un americano honesto.</h2>
+            <p class="lead">Tres piezas, cero trucos: vaso, café y tapa.</p>
+          </header>
+          <div class="stage stage-explode" data-stage="explode"></div>
+          <ul class="spec-list">
+            <li data-reveal><span>Origen</span><strong>Finca de altura, Chiapas, México</strong></li>
+            <li data-reveal><span>Variedad</span><strong>100% Arábica · Bourbon y Typica</strong></li>
+            <li data-reveal><span>Tueste</span><strong>Medio, artesanal, cada semana</strong></li>
+            <li data-reveal><span>Extracción</span><strong>Doble espresso · 18 g · 28 s</strong></li>
+            <li data-reveal><span>Agua</span><strong>Filtrada a 92 °C</strong></li>
+            <li data-reveal><span>Notas de cata</span><strong>Cacao · nuez tostada · caramelo</strong></li>
+            <li data-reveal><span>Presentación</span><strong>12, 16 y 20 oz · caliente o frío</strong></li>
+          </ul>
+          <div class="taste" data-reveal>
+            <p class="mini-title">Perfil de sabor</p>
+            <div class="taste-row"><span>Cuerpo</span><div class="meter"><i style="--v:.7"></i></div></div>
+            <div class="taste-row"><span>Acidez</span><div class="meter"><i style="--v:.45"></i></div></div>
+            <div class="taste-row"><span>Dulzor</span><div class="meter"><i style="--v:.6"></i></div></div>
+            <div class="taste-row"><span>Amargor</span><div class="meter"><i style="--v:.4"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 BENEFICIOS ================= -->
+    <section id="beneficios" class="sec split-left" data-pose="right" data-label="Beneficios">
+      <div class="container">
+        <div class="col">
+          <header class="sec-head" data-reveal>
+            <span class="sec-num"></span>
+            <p class="kicker">Beneficios</p>
+            <h2 class="split">Energía limpia, sin cargar calorías.</h2>
+          </header>
+          <div class="stat-grid">
+            <div class="stat glass" data-reveal data-tilt><strong data-count="5" data-prefix="~">0</strong><span>kcal por vaso, sin azúcar</span></div>
+            <div class="stat glass" data-reveal data-tilt><strong data-count="150" data-suffix=" mg">0</strong><span>de cafeína en un mediano: concentración y alerta</span></div>
+            <div class="stat glass" data-reveal data-tilt><strong data-count="2" data-suffix=" min">0</strong><span>tiempo de servicio promedio</span></div>
+            <div class="stat glass" data-reveal data-tilt><strong data-count="100" data-suffix="%">0</strong><span>grano mexicano comprado a productores locales</span></div>
+          </div>
+          <ul class="checks">
+            <li data-reveal>Aporta antioxidantes naturales del grano (ácidos clorogénicos).</li>
+            <li data-reveal>Sin lácteos: apto para veganos e intolerantes a la lactosa.</li>
+            <li data-reveal>Más ligero que un latte o un frappé: ideal para el día a día.</li>
+            <li data-reveal>Vaso compostable: menos plástico en cada pedido.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 ¿POR QUÉ ELEGIRLO? ================= -->
+    <section id="por-que" class="sec" data-pose="back" data-label="¿Por qué elegirlo?">
+      <div class="container">
+        <header class="sec-head center" data-reveal>
+          <span class="sec-num"></span>
+          <p class="kicker">¿Por qué elegir el producto?</p>
+          <h2 class="split">Calidad de especialidad a precio de barrio.</h2>
+        </header>
+        <div class="reasons">
+          <article class="reason glass" data-reveal data-tilt>
+            <span class="reason-ico">☕</span>
+            <h3>Grano de especialidad</h3>
+            <p>Usamos café de altura con tueste semanal, no mezclas industriales ni café soluble.</p>
+          </article>
+          <article class="reason glass" data-reveal data-tilt>
+            <span class="reason-ico">$</span>
+            <h3>Precio justo</h3>
+            <p>Hasta 35% más barato que una cadena internacional, con la misma o mejor calidad.</p>
+          </article>
+          <article class="reason glass" data-reveal data-tilt>
+            <span class="reason-ico">⚡</span>
+            <h3>Listo en 2 minutos</h3>
+            <p>Flujo de barra pensado para la hora pico de estudiantes y oficinistas.</p>
+          </article>
+        </div>
+        <div class="compare glass" data-reveal>
+          <table>
+            <caption class="sr-only">Comparativa del americano mediano contra la competencia</caption>
+            <thead>
+              <tr><th scope="col">Americano 16 oz</th><th scope="col" class="us">JOJOS CAFÉ</th><th scope="col">Cadena internacional</th><th scope="col">Tienda de conveniencia</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Precio</th><td class="us">$42</td><td>$65</td><td>$25</td></tr>
+              <tr><th scope="row">Tipo de café</th><td class="us">Especialidad mexicano</td><td>Mezcla importada</td><td>Máquina automática / soluble</td></tr>
+              <tr><th scope="row">Frescura del tueste</th><td class="us">Semanal</td><td>Centralizado</td><td>Industrial</td></tr>
+              <tr><th scope="row">Tiempo de servicio</th><td class="us">~2 min</td><td>5–8 min</td><td>~1 min</td></tr>
+              <tr><th scope="row">Programa de lealtad</th><td class="us">Sí · 10.º gratis</td><td>Sí · app</td><td>No</td></tr>
+              <tr><th scope="row">Apoyo al productor local</th><td class="us">Sí</td><td>Parcial</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 LISTA DE PRECIOS ================= -->
+    <section id="precios" class="sec split-left" data-pose="sizes" data-label="Lista de precios">
+      <div class="container">
+        <div class="col">
+          <header class="sec-head" data-reveal>
+            <span class="sec-num"></span>
+            <p class="kicker">Lista de precios</p>
+            <h2 class="split">Elige tu tamaño.</h2>
+            <p class="lead">Toca un tamaño y mira cómo cambia la taza.</p>
+          </header>
+          <div class="stage stage-sizes" data-stage="sizes"></div>
+          <div class="sizes" id="sizes" role="radiogroup" aria-label="Tamaño"></div>
+          <div class="menu glass" data-reveal>
+            <p class="mini-title">Extras</p>
+            <ul id="extras" class="menu-list"></ul>
+          </div>
+          <div class="menu glass" data-reveal>
+            <p class="mini-title">¿Cómo se forma el precio? <small>(americano mediano)</small></p>
+            <div id="cost-breakdown"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENÚ ================= -->
+    <section id="menu" class="sec sec-menu" data-pose="back" data-label="Menú">
+      <div class="container">
+        <header class="sec-head center" data-reveal>
+          <span class="sec-num"></span>
+          <p class="kicker">Menú</p>
+          <h2 class="split">Todo lo que servimos.</h2>
+          <p class="lead">Precios en pesos mexicanos. Las bebidas vienen en chico, mediano y grande.</p>
+        </header>
+        <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Categorías del menú" data-reveal></div>
+        <div class="menu-grid" id="menu-grid" role="tabpanel"></div>
+        <div class="menu-foot" data-reveal>
+          <p class="muted">Leche de avena o almendra +$12 · Shot extra +$10 · Jarabes +$8 · Versión fría +$5</p>
+          <a id="menu-pdf" class="btn btn-ghost" hidden download>Descargar menú en PDF ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 PRESENTACIÓN PRESUPUESTAL ================= -->
+    <section id="presupuesto" class="sec" data-pose="back" data-label="Presentación presupuestal">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num"></span>
+          <p class="kicker">Presentación presupuestal</p>
+          <h2 class="split">Lo que cuesta arrancar.</h2>
+          <p class="lead">Inversión inicial para montar la barra de americano de JOJOS CAFÉ.</p>
+        </header>
+        <div class="grid-2">
+          <div class="panel glass" data-reveal>
+            <div id="donut-inversion" class="donut-wrap"></div>
+          </div>
+          <div class="panel glass" data-reveal>
+            <table class="data-table" id="tabla-inversion"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 PRESUPUESTO DE VENTAS ================= -->
+    <section id="ventas" class="sec" data-pose="back" data-label="Presupuesto de ventas">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num"></span>
+          <p class="kicker">Presupuesto de ventas</p>
+          <h2 class="split">Año 1, vaso por vaso.</h2>
+          <p class="lead" id="ventas-lead"></p>
+        </header>
+        <div class="kpis" id="kpis-ventas" data-reveal></div>
+        <div class="panel glass" data-reveal>
+          <div class="chart-head">
+            <h3>Ingresos por mes</h3>
+            <p class="legend"><span class="sw sw-1"></span>Ingresos <span class="sw sw-line"></span>Punto de equilibrio</p>
+          </div>
+          <div id="chart-ventas" class="chart"></div>
+          <details class="table-toggle">
+            <summary>Ver tabla de datos</summary>
+            <table class="data-table" id="tabla-ventas"></table>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07 FINANCIAMIENTO ================= -->
+    <section id="financiamiento" class="sec" data-pose="back" data-label="Financiamiento">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num"></span>
+          <p class="kicker">Financiamiento</p>
+          <h2 class="split">¿De dónde sale el dinero?</h2>
+        </header>
+        <div class="panel glass" data-reveal>
+          <div id="stack-fin" class="stack"></div>
+          <div id="fuentes" class="fuentes"></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel glass" data-reveal>
+            <h3 class="panel-title">Condiciones del crédito</h3>
+            <div class="kpis kpis-2" id="kpis-credito"></div>
+          </div>
+          <div class="panel glass" data-reveal>
+            <div class="chart-head">
+              <h3>Saldo del crédito</h3>
+              <p class="legend muted">24 pagos fijos mensuales</p>
+            </div>
+            <div id="chart-credito" class="chart chart-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 08 MARKETING ================= -->
+    <section id="marketing" class="sec sec-marketing" data-pose="left" data-label="Marketing">
+      <div class="container">
+        <div class="mk-hero">
+          <div class="col">
+            <header class="sec-head" data-reveal>
+              <span class="sec-num"></span>
+              <p class="kicker kicker-hot">Marketing</p>
+              <h2 class="split mk-slogan">Simple. <em>Intenso.</em> Tuyo.</h2>
+              <p class="lead">Campaña <strong>«Tu ritual de cada día»</strong>: convertir el americano en el hábito diario de estudiantes y jóvenes profesionistas.</p>
+            </header>
+            <div class="stage stage-mk" data-stage="left"></div>
+          </div>
+        </div>
+
+        <!-- Público meta -->
+        <h3 class="block-title" data-reveal data-pose="back">Público meta</h3>
+        <div class="grid-2">
+          <article class="persona glass" data-reveal data-tilt>
+            <div class="avatar">V</div>
+            <div>
+              <h4>Valeria, 21 años</h4>
+              <p class="tag-row"><span>Universitaria</span><span>Trabaja medio tiempo</span><span>Vive en redes</span></p>
+              <p>Busca café bueno, rápido y que no le cueste $65. Comparte lo que le gusta en historias y sigue promociones.</p>
+            </div>
+          </article>
+          <article class="persona glass" data-reveal data-tilt>
+            <div class="avatar avatar-2">C</div>
+            <div>
+              <h4>Carlos, 32 años</h4>
+              <p class="tag-row"><span>Oficinista</span><span>Compra de camino</span><span>Fiel a su rutina</span></p>
+              <p>Quiere su americano listo antes de las 8:30. Valora la constancia, la rapidez y un programa de lealtad simple.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4P -->
+        <h3 class="block-title" data-reveal>Mezcla de marketing · 4P</h3>
+        <div class="four-p">
+          <article class="p-card glass" data-reveal data-tilt><span class="p-letter">P</span><h4>Producto</h4><p>Americano de especialidad en 3 tamaños, caliente o frío, en vaso compostable con el logo de JOJOS.</p></article>
+          <article class="p-card glass" data-reveal data-tilt><span class="p-letter">P</span><h4>Precio</h4><p>Desde $35. Precio de penetración: por debajo de las cadenas y por encima de lo industrial.</p></article>
+          <article class="p-card glass" data-reveal data-tilt><span class="p-letter">P</span><h4>Plaza</h4><p>Local cerca de universidad y oficinas, pedido para llevar y entrega en apps de comida.</p></article>
+          <article class="p-card glass" data-reveal data-tilt><span class="p-letter">P</span><h4>Promoción</h4><p>Redes sociales, tarjeta de lealtad digital, alianzas universitarias y promociones por horario.</p></article>
+        </div>
+
+        <!-- Campañas -->
+        <h3 class="block-title" data-reveal>Estrategias y campañas</h3>
+        <div class="campaigns">
+          <article class="campaign glass" data-reveal>
+            <div class="phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="post-head"><span class="post-av"></span><b>jojos.cafe</b></div>
+                <div class="post-img">
+                  <span class="post-logo"></span>
+                  <strong>2×1</strong>
+                  <small>Mañanas de examen<br />7:00 – 9:00 am</small>
+                </div>
+                <div class="post-actions"><span>♥</span><span>💬</span><span>↗</span></div>
+                <p class="post-cap"><b>jojos.cafe</b> Tu ritual antes del examen ☕ Trae a tu compa y paguen uno. #MiRitualJOJOS</p>
+              </div>
+            </div>
+            <ol class="camp-list">
+              <li><b>«Primer sorbo»</b> (lanzamiento): americano gratis a los primeros 100 que sigan la cuenta y compartan la historia.</li>
+              <li><b>JOJOS Club</b>: tarjeta digital con QR en el vaso; el 10.º americano es gratis.</li>
+              <li><b>Mañanas de examen</b>: 2×1 de 7 a 9 am en semanas de exámenes.</li>
+              <li><b>Del grano a la taza</b>: reels del tueste, la extracción y los productores de Chiapas, y concurso con el hashtag <b>#MiRitualJOJOS</b>.</li>
+              <li><b>Alianza universitaria</b>: 10% de descuento con credencial y presencia en eventos del campus.</li>
+            </ol>
+          </article>
+        </div>
+
+        <!-- Embudo + presupuesto -->
+        <div class="grid-2">
+          <div class="panel glass" data-reveal>
+            <h3 class="panel-title">Embudo AIDA · metas mensuales</h3>
+            <div id="funnel" class="funnel"></div>
+          </div>
+          <div class="panel glass" data-reveal>
+            <h3 class="panel-title">Presupuesto mensual de marketing</h3>
+            <div id="mk-budget"></div>
+          </div>
+        </div>
+
+        <!-- Calendario + KPIs -->
+        <h3 class="block-title" data-reveal>Calendario de campaña · año 1</h3>
+        <div class="timeline" data-reveal>
+          <div class="tl-item"><span class="tl-when">Mes 1</span><b>Lanzamiento</b><p>«Primer sorbo», inauguración y contenido con influencers locales.</p></div>
+          <div class="tl-item"><span class="tl-when">Meses 2–3</span><b>Fidelización</b><p>Arranca JOJOS Club y las reseñas en Google Maps.</p></div>
+          <div class="tl-item"><span class="tl-when">Meses 4–6</span><b>Alianzas</b><p>Convenios con la universidad y oficinas cercanas, y Mañanas de examen.</p></div>
+          <div class="tl-item"><span class="tl-when">Meses 7–12</span><b>Temporadas</b><p>Cold americano en calor, edición de invierno y Buen Fin.</p></div>
+        </div>
+        <div class="kpis kpis-4" data-reveal>
+          <div class="kpi"><span>Seguidores a 6 meses</span><strong data-count="3000">0</strong></div>
+          <div class="kpi"><span>Tasa de recompra</span><strong data-count="35" data-suffix="%">0</strong></div>
+          <div class="kpi"><span>Ticket promedio</span><strong data-count="48" data-prefix="$">0</strong></div>
+          <div class="kpi"><span>Calificación en reseñas</span><strong data-count="4.7" data-decimals="1" data-suffix="★">0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 09 LIQUIDEZ ================= -->
+    <section id="liquidez" class="sec" data-pose="back" data-label="Análisis de liquidez">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num"></span>
+          <p class="kicker">Análisis de liquidez</p>
+          <h2 class="split">¿Podemos pagar lo que debemos a corto plazo?</h2>
+          <p class="lead">Balance estimado al cierre del año 1.</p>
+        </header>
+        <div class="gauges" id="gauges"></div>
+        <div class="grid-2">
+          <div class="panel glass" data-reveal>
+            <h3 class="panel-title">Activo circulante</h3>
+            <table class="data-table" id="tabla-ac"></table>
+          </div>
+          <div class="panel glass" data-reveal>
+            <h3 class="panel-title">Pasivo circulante</h3>
+            <table class="data-table" id="tabla-pc"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10 RENTABILIDAD ================= -->
+    <section id="rentabilidad" class="sec" data-pose="back" data-label="Análisis de rentabilidad">
+      <div class="container">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num"></span>
+          <p class="kicker">Análisis de rentabilidad</p>
+          <h2 class="split">Sí deja. Y aquí están los números.</h2>
+        </header>
+        <div class="kpis kpis-5" id="kpis-rent" data-reveal></div>
+        <div class="panel glass" data-reveal>
+          <div class="chart-head">
+            <h3>Estado de resultados · año 1</h3>
+            <p class="legend"><span class="sw sw-1"></span>Total <span class="sw sw-4"></span>Deducción</p>
+          </div>
+          <div id="chart-waterfall" class="chart"></div>
+          <details class="table-toggle">
+            <summary>Ver tabla de datos</summary>
+            <table class="data-table" id="tabla-er"></table>
+          </details>
+        </div>
+        <div class="panel glass sim" data-reveal>
+          <div class="sim-controls">
+            <h3 class="panel-title">Simulador de punto de equilibrio</h3>
+            <p class="muted">Mueve los valores y mira si la cafetería gana o pierde.</p>
+            <label>Vasos vendidos por día <output id="o-vasos"></output>
+              <input type="range" id="s-vasos" min="20" max="250" step="1" />
+            </label>
+            <label>Precio promedio por vaso <output id="o-precio"></output>
+              <input type="range" id="s-precio" min="25" max="70" step="0.5" />
+            </label>
+            <label>Costo variable por vaso <output id="o-costo"></output>
+              <input type="range" id="s-costo" min="10" max="35" step="0.5" />
+            </label>
+            <div class="sim-result" id="sim-result"></div>
+          </div>
+          <div class="sim-chart">
+            <div class="chart-head">
+              <h3>Ingresos vs. costos totales (mensual)</h3>
+              <p class="legend"><span class="sw sw-1"></span>Ingresos <span class="sw sw-2"></span>Costos totales</p>
+            </div>
+            <div id="chart-equilibrio" class="chart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CIERRE ================= -->
+    <section id="cierre" class="sec outro" data-pose="center" data-label="Cierre">
+      <div class="container outro-inner">
+        <div class="stage stage-outro" data-stage="center"></div>
+        <p class="kicker" data-reveal>JOJOS CAFÉ</p>
+        <h2 class="outro-title split" data-reveal>Tu próximo americano <em>te espera.</em></h2>
+        <p class="lead" data-reveal>Gracias por su atención.</p>
+        <div class="outro-actions" data-reveal>
+          <a href="#menu" class="btn">Ver el menú</a>
+          <a href="#inicio" class="btn btn-ghost">Volver al inicio ↑</a>
+        </div>
+        <div class="qr-card glass" data-reveal>
+          <div class="qr" id="qr-cierre"></div>
+          <p><b>Ábrelo en tu cel</b>Escanea el código con la cámara</p>
+        </div>
+        <section class="credits glass" data-reveal aria-label="Créditos del proyecto">
+          <p class="kicker">Proyecto final</p>
+          <dl class="credits-meta">
+            <div><dt>Empresa</dt><dd>JOJOS CAFÉ</dd></div>
+            <div><dt>Materia</dt><dd>Cultura Empresarial</dd></div>
+            <div><dt>Grupo</dt><dd>6SB</dd></div>
+            <div><dt>Docente</dt><dd>Sergio Jesús Sánchez Ola</dd></div>
+          </dl>
+          <h3>Integrantes</h3>
+          <ul class="team">
+            <li>José Ángel Chan Chan</li>
+            <li>Mario Rafael Báez Roura</li>
+            <li>Emmanuel Alejandro Díaz Ojeda</li>
+            <li>Ignacio Jesús Castro Vera</li>
+            <li>José Cristóbal Chac Chay</li>
+            <li>José Gael Caballero Escamilla</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 JOJOS CAFÉ · Proyecto final · Cultura Empresarial · Grupo 6SB</span>
+    <span class="keys">Usa <kbd>←</kbd> <kbd>→</kbd> para presentar sección por sección</span>
+  </footer>
+
+  <button class="qr-fab" id="qr-fab" type="button" aria-label="Mostrar código QR para abrir en el celular">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+    <span>Ábrelo en tu cel</span>
+  </button>
+  <dialog class="qr-dialog" id="qr-dialog">
+    <form method="dialog"><button class="qr-close" aria-label="Cerrar">✕</button></form>
+    <p class="kicker">JOJOS CAFÉ</p>
+    <h3>Escanea y ábrelo en tu cel</h3>
+    <div class="qr qr-big" id="qr-big"></div>
+    <p class="qr-url" id="qr-url"></p>
+  </dialog>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Activa JavaScript para ver la experiencia 3D.</p></noscript>
+
+  <script src="vendor/qrcode.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
