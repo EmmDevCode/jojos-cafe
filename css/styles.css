@@ -751,3 +751,9 @@ kbd { font-family: var(--sans); font-size: 0.75rem; padding: 2px 7px; border-rad
   .org-staff li::before { display: none; }
   .org-lead { min-height: 56px; }
 }
+
+/* presupuesto de marketing a lo ancho */
+.mk-budget-panel { margin-top: 18px; }
+.mk-budget-panel .cost-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) 90px; font-size: 0.95rem; padding: 7px 0; }
+.mk-budget-panel .cost-row .bar { height: 8px; }
+@media (max-width: 860px) { .mk-budget-panel .cost-row { grid-template-columns: 1fr 70px 64px; font-size: 0.84rem; } }

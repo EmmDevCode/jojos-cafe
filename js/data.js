@@ -145,13 +145,6 @@ export const marketingMensual = [
   { canal: 'Material impreso y en tienda', monto: 600 },
 ];
 
-// Embudo AIDA (metas mensuales)
-export const embudo = [
-  { etapa: 'Atención', meta: 25000, desc: 'Personas alcanzadas en redes' },
-  { etapa: 'Interés', meta: 2500, desc: 'Interacciones: likes, guardados, comentarios' },
-  { etapa: 'Deseo', meta: 750, desc: 'Cupones de bienvenida descargados' },
-  { etapa: 'Acción', meta: 300, desc: 'Clientes nuevos que se vuelven frecuentes' },
-];
 
 // ---------- Balance al cierre del año 1 (para liquidez) ----------
 // La caja NO se inventa: sale del flujo de efectivo del año 1 (ver calcular()).

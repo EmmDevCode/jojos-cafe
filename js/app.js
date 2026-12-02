@@ -495,11 +495,6 @@ function whenVisible(el, fn) {
 //  08 · Marketing
 // =====================================================================
 (() => {
-  const max = D.embudo[0].meta;
-  $('#funnel').innerHTML = D.embudo.map((e, i) => {
-    const w = 100 - i * 18;
-    return `<div class="funnel-row"><div class="funnel-bar" style="--w:${w}%;--a:${0.95 - i * 0.17};--d:${i * 150}ms"><b>${e.etapa}</b><span>${num(e.meta)}</span></div><div class="funnel-desc">${e.desc} · ${pct(e.meta / max, e.meta / max < 0.05 ? 1 : 0)} del alcance</div></div>`;
-  }).join('');
   const total = D.marketingMensual.reduce((a, b) => a + b.monto, 0);
   const mx = Math.max(...D.marketingMensual.map((c) => c.monto));
   $('#mk-budget').innerHTML = D.marketingMensual.map((c) => `<div class="cost-row"><span>${c.canal}</span><div><div class="bar" style="width:${(c.monto / mx) * 100}%"></div></div><b>${mxn(c.monto)}</b></div>`).join('') +
