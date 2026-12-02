@@ -74,10 +74,10 @@ export const menu = [
 ];
 
 // ---------- Presentación presupuestal (inversión inicial) ----------
-// depreciable: si el concepto es activo fijo (se deprecia)
+// depreciable: true = todo el monto es activo fijo; un número = solo esa parte se deprecia
 export const inversion = [
   { concepto: 'Equipo de café', detalle: 'Máquina espresso semiprofesional de 1 grupo ($42,000), molino ($13,000) y equipo menor ($12,000)', monto: 67000, depreciable: true },
-  { concepto: 'Local y mobiliario', detalle: 'Acondicionamiento del local ($25,000) y mobiliario ($25,000)', monto: 50000, depreciable: true },
+  { concepto: 'Local (rentado) y mobiliario', detalle: 'Depósito en garantía de 1 mes de renta ($10,000, se recupera al entregar el local), acondicionamiento ($15,000) y mobiliario ($25,000)', monto: 50000, depreciable: 40000 },
   { concepto: 'Capital de trabajo', detalle: 'Inventario inicial de café e insumos + 1 mes de gastos de arranque', monto: 30000 },
   { concepto: 'Marketing de lanzamiento', detalle: 'Identidad de marca, contenido para redes e inauguración', monto: 15000 },
   { concepto: 'Tecnología', detalle: 'Punto de venta, terminal bancaria y software', monto: 8000, depreciable: true },
@@ -94,7 +94,7 @@ export const gastosFijos = [
   // Salario mínimo 2026: $315.04 diarios (Conasami) ≈ $9,582 al mes. Con IMSS, Infonavit, aguinaldo,
   // vacaciones y prima vacacional, el costo para la empresa ronda $13,500 por trabajador.
   { concepto: 'Sueldos (2 baristas: salario mínimo 2026 + IMSS y prestaciones)', monto: 27000 },
-  { concepto: 'Renta del local', monto: 10000 },
+  { concepto: 'Renta del local (rentado, no propio)', monto: 10000 },
   { concepto: 'Marketing mensual', monto: 4000 },
   { concepto: 'Luz, agua, gas e internet', monto: 3500 },
   { concepto: 'Mantenimiento y otros', monto: 2000 },
@@ -168,7 +168,7 @@ export function calcular() {
   const margenUnit = precioProm - costoProm;
 
   const inversionTotal = sum(inversion, (i) => i.monto);
-  const depreciable = sum(inversion.filter((i) => i.depreciable), (i) => i.monto);
+  const depreciable = sum(inversion, (i) => (i.depreciable === true ? i.monto : i.depreciable || 0));
   const depAnual = depreciable / anosDepreciacion;
 
   const fijoMensual = sum(gastosFijos, (g) => g.monto);
