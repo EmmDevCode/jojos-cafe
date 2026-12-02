@@ -200,8 +200,8 @@ function makeSleeveTexture(logoImg) {
   }
   // atrás: leyenda pequeña
   x.font = '700 26px Manrope, system-ui, sans-serif';
-  x.fillText('100% ARÁBICA · CHIAPAS · TUESTE MEDIO', 0, H / 2);
-  x.fillText('100% ARÁBICA · CHIAPAS · TUESTE MEDIO', W, H / 2);
+  x.fillText('100% CAFÉ MEXICANO · TUESTE MEDIO', 0, H / 2);
+  x.fillText('100% CAFÉ MEXICANO · TUESTE MEDIO', W, H / 2);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
