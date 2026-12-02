@@ -91,7 +91,9 @@ export const diasPorMes = 30;
 
 // ---------- Gastos fijos mensuales ----------
 export const gastosFijos = [
-  { concepto: 'Sueldos (2 baristas + IMSS)', monto: 24000 },
+  // Salario mínimo 2026: $315.04 diarios (Conasami) ≈ $9,582 al mes. Con IMSS, Infonavit, aguinaldo,
+  // vacaciones y prima vacacional, el costo para la empresa ronda $13,500 por trabajador.
+  { concepto: 'Sueldos (2 baristas: salario mínimo 2026 + IMSS y prestaciones)', monto: 27000 },
   { concepto: 'Renta del local', monto: 10000 },
   { concepto: 'Marketing mensual', monto: 4000 },
   { concepto: 'Luz, agua, gas e internet', monto: 3500 },
@@ -126,12 +128,12 @@ export const financiamiento = {
   producto: 'Préstamo Personal Inmediato',
   fuentes: [
     { fuente: 'Capital social (accionistas)', monto: capitalSocial, detalle: 'Aportación de los 7 accionistas según el acta constitutiva' },
-    { fuente: 'Préstamo bancario BBVA', esCredito: true, detalle: 'Préstamo Personal Inmediato · tasa fija 32% + IVA · 24 meses' },
+    { fuente: 'Préstamo bancario BBVA', esCredito: true, detalle: 'Préstamo Personal Inmediato · tasa fija 32% + IVA · 36 meses' },
   ],
   tasaAnual: 0.32, // supuesto dentro del rango oficial 25.75%–39.95% sin IVA
   ivaIntereses: 0.16, // los intereses de un préstamo personal causan IVA
   comisionContratacion: 0.0275, // + IVA, una sola vez
-  plazoMeses: 24,
+  plazoMeses: 36, // dentro del rango oficial de 6 a 72 meses; a 24 meses el pago dejaba la caja muy justa
   rangoTasa: '25.75% a 39.95% anual fija sin IVA',
   cat: '36.1% CAT promedio sin IVA (calculado al 10/jul/2026, vigente al 10/ene/2027)',
   fuenteUrl: 'https://www.bbva.mx/personas/productos/creditos/prestamos-personales/prestamo-personal-inmediato.html',

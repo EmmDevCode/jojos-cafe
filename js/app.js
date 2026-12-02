@@ -475,7 +475,8 @@ function whenVisible(el, fn) {
     <div class="kpi"><span>Monto del crédito</span><strong>${mxn(C.montoCredito)}</strong></div>
     <div class="kpi"><span>Tasa fija anual</span><strong>${pct(FI.tasaAnual, 0)} + IVA</strong><small>Plazo: ${FI.plazoMeses} meses</small></div>
     <div class="kpi hl"><span>Pago mensual fijo</span><strong>${mxn(C.pago)}</strong></div>
-    <div class="kpi"><span>Intereses con IVA (24 meses)</span><strong>${mxn(C.interesTotal)}</strong><small>+ comisión de contratación ${mxn(C.comision)}</small></div>`;
+    <div class="kpi"><span>Intereses con IVA (${FI.plazoMeses} meses)</span><strong>${mxn(C.interesTotal)}</strong><small>+ comisión de contratación ${mxn(C.comision)}</small></div>`;
+  $('#credito-pagos').textContent = `${FI.plazoMeses} pagos fijos mensuales`;
   $('#credito-fuente').innerHTML = `Condiciones oficiales del ${FI.producto} (${FI.banco}): tasa ${FI.rangoTasa} según el perfil, ${FI.cat}, plazo de 6 a 72 meses, comisión por contratación de 2.75% + IVA. Usamos 32%, un punto intermedio del rango. Fuente: <a href="${FI.fuenteUrl}" target="_blank" rel="noopener">bbva.mx</a>.`;
   const xs = [0, ...C.amort.map((a) => a.mes)];
   const saldos = [C.montoCredito, ...C.amort.map((a) => a.saldo)];
