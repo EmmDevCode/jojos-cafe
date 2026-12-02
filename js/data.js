@@ -25,7 +25,7 @@ export const extras = [
 export const costoUnitario = [
   { concepto: 'Café de especialidad (18 g)', monto: 7.56 },
   { concepto: 'Vaso compostable, tapa y manga', monto: 4.5 },
-  { concepto: 'Mano de obra directa', monto: 3.6 },
+  { concepto: 'Mano de obra variable (personal por hora en horas pico)', monto: 3.6 },
   { concepto: 'Agua filtrada y energía', monto: 1.04 },
   { concepto: 'Azúcar, servilleta y agitador', monto: 0.5 },
 ];
