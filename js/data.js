@@ -76,11 +76,11 @@ export const menu = [
 // ---------- Presentación presupuestal (inversión inicial) ----------
 // depreciable: true = todo el monto es activo fijo; un número = solo esa parte se deprecia
 export const inversion = [
-  { concepto: 'Equipo de café', detalle: 'Máquina espresso semiprofesional de 1 grupo ($42,000), molino ($13,000) y equipo menor ($12,000)', monto: 67000, depreciable: true },
-  { concepto: 'Local (rentado) y mobiliario', detalle: 'Depósito en garantía de 1 mes de renta ($10,000, se recupera al entregar el local), acondicionamiento ($15,000) y mobiliario ($25,000)', monto: 50000, depreciable: 40000 },
+  { concepto: 'Equipo de barra y cocina', detalle: 'Barra: máquina espresso semiprofesional de 1 grupo ($42,000), molino ($13,000), jarras, báscula y licuadora ($6,000). Cocina básica para armar sándwiches (los postres se compran a una repostería): refrigerador comercial de 1 puerta ($8,000), prensa para paninis ($2,500), horno tostador y microondas ($2,500) y utensilios ($1,000)', monto: 75000, depreciable: true },
+  { concepto: 'Local (rentado) y mobiliario', detalle: 'Depósito en garantía de 1 mes de renta ($10,000, se recupera al entregar el local), acondicionamiento ($15,000) y mobiliario: barra, 4 mesas y sillas ($20,000)', monto: 45000, depreciable: 35000 },
   { concepto: 'Capital de trabajo', detalle: 'Inventario inicial de café e insumos + 1 mes de gastos de arranque', monto: 30000 },
   { concepto: 'Marketing de lanzamiento', detalle: 'Identidad de marca, contenido para redes e inauguración', monto: 15000 },
-  { concepto: 'Tecnología', detalle: 'Punto de venta, terminal bancaria y software', monto: 8000, depreciable: true },
+  { concepto: 'Tecnología', detalle: 'Tableta con app de punto de venta, terminal para cobrar con tarjeta e impresora de tickets', monto: 5000, depreciable: true },
 ];
 export const anosDepreciacion = 5;
 
